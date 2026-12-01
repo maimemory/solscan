@@ -1,5 +1,5 @@
 // Offline support. Bump VERSION whenever app files change so phones pick up the update.
-const VERSION = 'solscan-v1.0.0';
+const VERSION = 'solscan-v1.0.2';
 
 const APP_SHELL = [
   './',

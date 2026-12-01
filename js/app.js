@@ -170,7 +170,11 @@ async function openBarcode() {
     ? 'โหมดต่อเนื่อง — กด ปิด เพื่อหยุด'
     : 'เล็งกล้องไปที่ Barcode หรือ QR code';
   try {
-    const stream = await startBarcode($('scan-video'), onBarcode);
+    // Add ?debug to the URL to show live frame/decoder info for troubleshooting on a phone.
+    const debug = new URLSearchParams(location.search).has('debug')
+      ? info => { $('scan-hint').textContent = info; }
+      : null;
+    const stream = await startBarcode($('scan-video'), $('scan-frame'), onBarcode, debug);
     setupTorch($('scan-torch'), stream);
   } catch (e) {
     closeBarcode();
