@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="th">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#1B2A5C">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="SolScan">
+  <meta name="description" content="สแกน Barcode, QR code และตัวเลข เก็บในเครื่อง แชร์เป็นไฟล์ และส่งเข้า Google Sheets">
+  <title>SolScan</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="icons/icon-192.png">
+  <link rel="stylesheet" href="css/app.css">
+</head>
+<body>
+  <header class="top">
+    <div class="top-row">
+      <div>
+        <h1>SolScan</h1>
+        <div id="count" class="count"></div>
+      </div>
+      <button id="btn-sheets" class="pill" hidden></button>
+    </div>
+    <div class="scan-row">
+      <button id="btn-scan" class="scan-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v2H5v4H3V3zm12 0h6v6h-2V5h-4V3zM3 15h2v4h4v2H3v-6zm16 0h2v6h-6v-2h4v-4zM7 7h2v10H7V7zm3 0h1v10h-1V7zm2 0h2v10h-2V7zm3 0h1v10h-1V7zm2 0h1v10h-1V7z"/></svg>
+        Barcode / QR
+      </button>
+      <button id="btn-number" class="scan-btn">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 3h6v2H5v4H3V3zm12 0h6v6h-2V5h-4V3zM3 15h2v4h4v2H3v-6zm16 0h2v6h-6v-2h4v-4z"/><text x="12" y="15.2" text-anchor="middle" font-size="7.5" font-weight="700" font-family="system-ui, sans-serif">123</text></svg>
+        ตัวเลข
+      </button>
+    </div>
+    <label class="check">
+      <input type="checkbox" id="continuous"> สแกนต่อเนื่อง
+    </label>
+  </header>
+
+  <main id="list" class="list" aria-live="polite"></main>
+  <div id="empty" class="empty">ยังไม่มีข้อมูล<br>กดปุ่มสแกนเพื่อเริ่ม</div>
+
+  <footer class="bar">
+    <button id="btn-csv">แชร์ CSV</button>
+    <button id="btn-txt">แชร์ TXT</button>
+    <button id="btn-clear" class="danger">ล้างทั้งหมด</button>
+  </footer>
+
+  <!-- Barcode / QR scanner -->
+  <section id="scan-view" class="overlay" hidden>
+    <video id="scan-video" playsinline muted autoplay></video>
+    <div class="frame frame-square"></div>
+    <div class="overlay-top">
+      <button id="scan-close" class="ghost">ปิด</button>
+      <span>สแกน Barcode / QR</span>
+      <button id="scan-torch" class="ghost" hidden>ไฟฉาย</button>
+    </div>
+    <div id="scan-hint" class="overlay-hint">เล็งกล้องไปที่ Barcode หรือ QR code</div>
+  </section>
+
+  <!-- Number OCR -->
+  <section id="ocr-view" class="overlay ocr" hidden>
+    <div class="ocr-stage">
+      <video id="ocr-video" playsinline muted autoplay></video>
+      <div id="ocr-frame" class="frame frame-wide"></div>
+      <div class="overlay-top">
+        <button id="ocr-close" class="ghost">ปิด</button>
+        <span>สแกนตัวเลข</span>
+        <button id="ocr-torch" class="ghost" hidden>ไฟฉาย</button>
+      </div>
+      <div id="ocr-status" class="ocr-status" hidden></div>
+    </div>
+    <div class="ocr-panel">
+      <div id="ocr-hint" class="ocr-hint">เล็งกล้องให้ตัวเลขอยู่ในกรอบ…</div>
+      <div id="ocr-chips" class="chips"></div>
+      <div class="ocr-input-row">
+        <input id="ocr-input" type="text" inputmode="text" autocomplete="off" placeholder="ตัวเลขที่เลือก">
+        <button id="ocr-pause" class="ghost">หยุดภาพ</button>
+        <button id="ocr-save" class="save">บันทึก</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- Action sheet / dialog -->
+  <div id="modal" class="modal" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+      <h2 id="modal-title"></h2>
+      <p id="modal-msg"></p>
+      <div id="modal-actions" class="sheet-actions"></div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status"></div>
+
+  <script type="module" src="js/app.js"></script>
+</body>
+</html>
